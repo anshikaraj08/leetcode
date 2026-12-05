@@ -1,27 +1,22 @@
 class Solution {
     public String longestCommonPrefix(String[] strs) {
-        Arrays.sort(strs);
-        
-        // for(String s: strs){
-        //     System.out.println(s);
-        // }
         int n=strs.length;
-        String s1= strs[0];
-        String s2=strs[n-1];
-        String ans="";
-        int i=0;
-        int j=0;
-        int n1=s1.length();
-        int n2=s2.length();
-        while(i<n1 && j<n2){
-            if(s1.charAt(i)==s2.charAt(j)){
-                ans+=s1.charAt(i);
-                i++;
-                j++;
-            }else {
-                break;
-            }  
+        String ref=strs[0];
+        // strs = ["flower","flow","flight"]
+        // flower
+        
+        int m=ref.length();
+        for(int i=0;i<m;++i){
+            
+            // char c=ref.chatAt(i);
+            for(int row=0;row<n;++row){
+                
+                if(i>=strs[row].length() || ref.charAt(i)!=strs[row].charAt(i)){
+                    //  // A shorter string or a different letter ends the prefix.
+                    return ref.substring(0,i);
+                }
+            }
         }
-        return ans;
+        return ref;
     }
 }
