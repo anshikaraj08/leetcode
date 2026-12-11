@@ -8,7 +8,7 @@ class Solution {
             if(nums[i]==1){
                 c++;
             }else if(nums[i]==0){
-                mx=Math.max(mx,c);
+               
                 c=0;
             }  
             mx=Math.max(mx,c);
